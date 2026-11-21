@@ -17,10 +17,10 @@ class Triangle:
             raise ValueError("Punkty są współliniowe!")
         
     def __str__(self):         # "[(x1, y1), (x2, y2), (x3, y3)]"
-        return f"[({self.x1}, {self.y1}),({self.x2}, {self.y2}),({self.x3}, {self.y3})]"
+        return f"[({self.pt1.x}, {self.pt1.y}), ({self.pt2.x}, {self.pt2.y}), ({self.pt3.x}, {self.pt3.y})]"
     
     def __repr__(self):      # "Triangle(x1, y1, x2, y2, x3, y3)"
-        return f"Triangle({self.pt1.x1}, {self.pt1.y1}, {self.pt2.x2}, {self.pt2.y2},{self.pt3.x3}, {self.pt3.y3})"
+        return f"Triangle({self.pt1.x}, {self.pt1.y}, {self.pt2.x}, {self.pt2.y}, {self.pt3.x}, {self.pt3.y})"
     
     def __eq__(self, other):   # obsługa tr1 == tr2
         if not isinstance(other, Triangle):
@@ -36,18 +36,18 @@ class Triangle:
         return not self == other
 
     def center(self):         # zwraca środek trójkąta
-        x = (self.x1 + self.x2 + self.x3) / 3
-        y = (self.y1 + self.y2 + self.y3) / 3
-        return (x, y)
+        x = (self.pt1.x + self.pt2.x + self.pt3.x) / 3
+        y = (self.pt1.y + self.pt2.y + self.pt3.y) / 3
+        return Point(x, y)
     
     def area(self):          # pole powierzchni
         #wzor gaussa
-        return 0.5 * abs(self.x1 * (self.y2 - self.y3) + self.x2 * (self.y3 - self.y1) + self.x3 * (self.y1 - self.y2))
+        return 0.5 * abs(self.pt1.x * (self.pt2.y - self.pt3.y) + self.pt2.x * (self.pt3.y - self.pt1.y) + self.pt3.x * (self.pt1.y - self.pt2.y))
     
     def move(self, x, y):     # przesunięcie o (x, y)
-        self.pt1 = Point(self.x1+x, self.y1+y)
-        self.pt2 = Point(self.x2+x, self.y2+y)
-        self.pt3 = Point(self.x3+x, self.y3+y)
+        self.pt1 = Point(self.pt1.x+x, self.pt1.y+y)
+        self.pt2 = Point(self.pt2.x+x, self.pt2.y+y)
+        self.pt3 = Point(self.pt3.x+x, self.pt3.y+y)
     
     def make4(self):         # zwraca krotkę czterech mniejszych
         ab = Point((self.pt1.x + self.pt2.x) / 2,
