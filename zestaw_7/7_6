@@ -1,0 +1,22 @@
+import itertools
+import random
+#a
+iter_onezero = itertools.cycle([0,1])
+
+#for x in iter_onezero:
+   # print(x)
+
+#b
+
+l =  ["N", "E", "S", "W"]
+it = iter(lambda: random.choice(l), -1)
+
+#for x in it:
+  # print(x)
+
+#c
+
+it = (random.choice(range(7)) for _ in iter(int, 1))
+
+for x in it:
+   print(x)

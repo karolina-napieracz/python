@@ -2,7 +2,6 @@ import unittest
 import math
 from points import Point
 
-
 class TestPoint(unittest.TestCase):
 
     def setUp(self):
