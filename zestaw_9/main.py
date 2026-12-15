@@ -18,6 +18,10 @@ predkosc = 5
 predkosc_2 = predkosc + 2
 odbita = True
 
+punkty_1=0 #punktacja dla obu zawodnikow
+punkty_2=0
+font = pygame.font.Font(None, 36)
+
 clock = pygame.time.Clock()
 # MAIN GAME LOOP
 running = True   # flaga do wykrycia zakończenia while
@@ -28,6 +32,9 @@ while running:
         if event.type == pygame.QUIT:   # QUIT Event
             running = False   # chcemy zakończyć pętlę while;
             # samo 'break' nie wystarczy, bo mamy zagnieżdżoną pętlę
+        if event.type == pygame.KEYDOWN:   # naciśnięcie klawisza
+            if event.key == pygame.K_RETURN and odbita == False:   # ENTER wznawia grę
+                odbita = True
     # DRAWING
 
     # Rysowanie różnych obiektów, sprawdzanie przekrywania, itp.
@@ -57,6 +64,9 @@ while running:
                 predkosc = -predkosc
             else:
                 odbita = False
+                punkty_1+=1
+                pileczka_x = width // 2   # piłeczka wraca na środek
+                pileczka_y = height // 2
 
         if pileczka_y >= height:
             predkosc_2 = -predkosc_2
@@ -69,11 +79,23 @@ while running:
                 predkosc = -predkosc
             else:
                 odbita = False
+                punkty_2+=1
+                pileczka_x = width // 2   # piłeczka wraca na środek
+                pileczka_y = height // 2
     
     pygame.draw.rect(screen, (255, 255, 255), slider_1)
     pygame.draw.rect(screen, (255, 255, 255), slider_2)
     pygame.draw.circle(screen, (255, 255, 255), (pileczka_x, pileczka_y), 5)
 
+    tekst_1 = font.render(f"{punkty_1}", True, (255, 255, 255))
+    tekst_2 = font.render(f"{punkty_2}", True, (255, 255, 255))
+
+    screen.blit(tekst_1, (10, 10))   # lewy górny róg
+
+    tekst_2_rect = tekst_2.get_rect(topright=(width - 10, 10))   # prawy górny róg
+    screen.blit(tekst_2, tekst_2_rect)
+
     pygame.display.flip() 
+
     clock.tick(60)
 pygame.quit()   # deaktywacja pygame
