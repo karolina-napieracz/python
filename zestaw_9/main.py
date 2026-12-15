@@ -9,6 +9,15 @@ pygame.display.set_caption('Ping pong')   # napis w pasku tytułu
 
 slider_1 = pygame.Rect(0,  height//2, 10, 40)
 slider_2= pygame.Rect(width-10,  height//2, 10, 40)
+
+pileczka = pygame.Rect(width//2, height//2, 10, 10)
+pileczka_x = width // 2
+pileczka_y = height // 2
+
+predkosc = 5
+predkosc_2 = predkosc + 2
+odbita = True
+
 clock = pygame.time.Clock()
 # MAIN GAME LOOP
 running = True   # flaga do wykrycia zakończenia while
@@ -20,24 +29,50 @@ while running:
             running = False   # chcemy zakończyć pętlę while;
             # samo 'break' nie wystarczy, bo mamy zagnieżdżoną pętlę
     # DRAWING
+
     # Rysowanie różnych obiektów, sprawdzanie przekrywania, itp.
     keys = pygame.key.get_pressed()
 
     if keys[pygame.K_UP]:
-        slider_1.top -= 10
+        slider_2.top -= 10
 
     if keys[pygame.K_DOWN]:
-        slider_1.top += 10
+        slider_2.top += 10
 
     if keys[pygame.K_w]:
-        slider_2.top -= 10
-        slider_2.top -= 10
+        slider_1.top -= 10
     
     if keys[pygame.K_s]:
-        slider_2.top += 10
+        slider_1.top += 10
+
+
+    if odbita == True:
+
+        pileczka_x += predkosc   # ruch piłeczki
+        pileczka_y += predkosc_2
+        pileczka = pygame.Rect(pileczka_x - 5, pileczka_y - 5, 10, 10)
+
+        if pileczka_x >= width - 5:
+            if pileczka.colliderect(slider_2):
+                predkosc = -predkosc
+            else:
+                odbita = False
+
+        if pileczka_y >= height:
+            predkosc_2 = -predkosc_2
+
+        if pileczka_y <= 0:
+            predkosc_2 = -predkosc_2
+
+        if pileczka_x <= 5:
+            if pileczka.colliderect(slider_1):
+                predkosc = -predkosc
+            else:
+                odbita = False
+    
     pygame.draw.rect(screen, (255, 255, 255), slider_1)
     pygame.draw.rect(screen, (255, 255, 255), slider_2)
-    pileczka = pygame.draw.circle(screen,(255, 255, 255),(width/2,height/2),5)
+    pygame.draw.circle(screen, (255, 255, 255), (pileczka_x, pileczka_y), 5)
 
     pygame.display.flip() 
     clock.tick(60)
